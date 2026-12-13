@@ -17,7 +17,7 @@ rustup target add wasm32-unknown-unknown
 mkdir -p ../dist
 rm -rf ../dist/native.wasm
 cargo build --release --target wasm32-unknown-unknown
-cp -a target/wasm32-unknown-unknown/release/platformatic_kafka.wasm target/native-release.wasm
+cp -a target/wasm32-unknown-unknown/release/wasm_utils.wasm target/native-release.wasm
 cp -a target/native-release.wasm ../dist/native.wasm
 
 # Optimize the WebAssembly binary

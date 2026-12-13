@@ -3,7 +3,8 @@
 use std::io::{Read, Write};
 
 use crc32c::crc32c_append;
-use lz4_flex::frame::{FrameDecoder, FrameEncoder};
+use lz4rip::Profile;
+use lz4rip::frame::{FrameDecoder, FrameEncoder};
 use snap::raw::{Decoder, Encoder};
 
 #[unsafe(no_mangle)]
@@ -34,7 +35,7 @@ pub extern "C" fn crc32c(ptr: *const u8, len: usize) -> u32 {
 pub extern "C" fn lz4_compress(ptr: *const u8, len: usize) -> u64 {
   let input = unsafe { core::slice::from_raw_parts(ptr, len) };
   let mut output = vec![];
-  let mut encoder = FrameEncoder::new(&mut output);
+  let mut encoder = FrameEncoder::new(&mut output).profile(Profile::Standard);
 
   encoder.write_all(input).unwrap();
   encoder.finish().unwrap();
